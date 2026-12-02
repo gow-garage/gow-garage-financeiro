@@ -16,4 +16,4 @@ resources:
 images:
   - name: app
     newName: ghcr.io/gow-garage/gow-garage-financeiro
-    newTag: 7be9535423951379f0cf9f0a3ec5f05332a3700d
+    newTag: b74252f53f03d0464b5731f183faea14d32bebea

@@ -19,7 +19,7 @@ deste repositório. O que está na `main` é o que roda.
     a cada ~3 min compara k8s/ (kustomize) com o cluster ─► aplica a diferença
     │
     ▼
- namespace financeiro: Deployment "api" troca os pods (rolling update, um por vez)
+ namespace financeiro: Deployment "gow-garage-financeiro-api" troca os pods (rolling update, um por vez)
     │  readinessProbe /healthz ok ─► entra no Service "api"
     ▼
  https://academy.gowsolucoes.dev/financeiro/
@@ -47,13 +47,14 @@ Checklist do Deployment (o Argo CD/Kubernetes reclamam se faltar):
 
 | Item | Por quê |
 |---|---|
-| `metadata.name: api` (Deployment) e `name: api` (Service) | o Ingress e os outros módulos procuram `api` |
+| `metadata.name: gow-garage-financeiro-api` (Deployment) | nome do pod com produto e módulo (padrão da plataforma) |
+| `name: api` (Service) | o Ingress e os outros módulos procuram `api` |
 | `selector` = labels do pod: `app.kubernetes.io/name: api` | é assim que o Service acha os pods |
 | `app.kubernetes.io/part-of: gow-garage` no pod | o Prometheus coleta `/metrics` por ela |
 | `image: app` | o kustomize troca por `ghcr.io/gow-garage/gow-garage-financeiro:<tag>` |
 | porta `8080` com `name: http` | Service (`targetPort: http`) e métricas |
 | `envFrom: configMapRef: plataforma` | chave do JWT, URLs dos módulos, `Modulo` |
-| env do Secret `db-app` + `ConnectionStrings__Default` | banco |
+| env do Secret `gow-garage-financeiro-db-app` + `ConnectionStrings__Default` | banco |
 | `ASPNETCORE_ENVIRONMENT=Production` | nunca `Development` no cluster |
 | `replicas: 2`, `readinessProbe` e `livenessProbe` em `/healthz` | alta disponibilidade |
 | `resources.requests` e `limits.memory` | a ResourceQuota exige |
@@ -107,7 +108,7 @@ spec:
 | **ImagePullBackOff** / `ErrImagePull` | pacote no GHCR **privado** (1º build) ou tag que não existe | organização torna o pacote público; conferir `newTag` = um sha que o Actions publicou |
 | **CrashLoopBackOff** + log `Jwt__PublicKeyPem não configurada` | faltou `envFrom` do ConfigMap `plataforma` | ver `exemplos/deployment.yaml` |
 | **CrashLoopBackOff** / `/healthz` com `banco: indisponível` | connection string errada (chave do Secret, `$(VAR)` fora de ordem) | as envs `DB_*` têm que vir **antes** de `ConnectionStrings__Default`; chave é `user`, não `username` |
-| `CreateContainerConfigError` | Secret/ConfigMap ou chave com nome errado | `db-app` (chaves `host port dbname user password`), `plataforma` |
+| `CreateContainerConfigError` | Secret/ConfigMap ou chave com nome errado | `gow-garage-financeiro-db-app` (chaves `host port dbname user password`), `plataforma` |
 | Pod **Running mas 0/1 Ready** | readinessProbe errada (porta/caminho) | `path: /healthz`, `port: http` (ou 8080) |
 | **OOMKilled** | `limits.memory` pequeno | 256Mi é suficiente para a API; não usem menos de 192Mi |
 | `exceeded quota` nos eventos | requests somados passaram a quota | menos réplicas ou requests menores |

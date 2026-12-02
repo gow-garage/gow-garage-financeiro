@@ -5,7 +5,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: api
+  # Produto + módulo no nome -> pods "gow-garage-financeiro-api-<hash>" (nunca genérico).
+  # O SERVICE continua "api" (endereço interno http://api.financeiro.svc).
+  name: gow-garage-financeiro-api
   labels:
     app.kubernetes.io/name: api
     app.kubernetes.io/part-of: gow-garage
@@ -53,17 +55,17 @@ spec:
           env:
             - name: ASPNETCORE_ENVIRONMENT
               value: Production
-            # Banco: Secret "db-app" criado pela plataforma (CloudNativePG)
+            # Banco: Secret "gow-garage-financeiro-db-app" criado pela plataforma (CloudNativePG)
             - name: DB_HOST
-              valueFrom: { secretKeyRef: { name: db-app, key: host } }
+              valueFrom: { secretKeyRef: { name: gow-garage-financeiro-db-app, key: host } }
             - name: DB_PORT
-              valueFrom: { secretKeyRef: { name: db-app, key: port } }
+              valueFrom: { secretKeyRef: { name: gow-garage-financeiro-db-app, key: port } }
             - name: DB_NAME
-              valueFrom: { secretKeyRef: { name: db-app, key: dbname } }
+              valueFrom: { secretKeyRef: { name: gow-garage-financeiro-db-app, key: dbname } }
             - name: DB_USER
-              valueFrom: { secretKeyRef: { name: db-app, key: user } }
+              valueFrom: { secretKeyRef: { name: gow-garage-financeiro-db-app, key: user } }
             - name: DB_PASSWORD
-              valueFrom: { secretKeyRef: { name: db-app, key: password } }
+              valueFrom: { secretKeyRef: { name: gow-garage-financeiro-db-app, key: password } }
             # $(VAR) referencia variáveis definidas ACIMA no mesmo container
             - name: ConnectionStrings__Default
               value: "Host=$(DB_HOST);Port=$(DB_PORT);Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD)"

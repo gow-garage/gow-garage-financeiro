@@ -5,7 +5,7 @@
 //   banco (NpgsqlDataSource + Dapper) · OutrosModulos (chamar outra API)
 //
 // Configuração (variáveis de ambiente; no cluster vêm do ConfigMap "plataforma"
-// e do Secret "db-app" — ver exemplos/deployment.yaml):
+// e do Secret "gow-garage-financeiro-db-app" — ver exemplos/deployment.yaml):
 //   Modulo, Jwt__Issuer, Jwt__Audience, Jwt__PublicKeyPem,
 //   Servicos__Pecas/Servicos/Orcamentos/Financeiro, ConnectionStrings__Default
 // =============================================================================
@@ -39,7 +39,7 @@ public static class PlataformaGowGarage
             if (string.IsNullOrWhiteSpace(cs))
                 throw new InvalidOperationException(
                     "ConnectionStrings__Default não configurada. No cluster ela é montada no Deployment " +
-                    "a partir do Secret db-app (ver exemplos/deployment.yaml); local: docker compose up.");
+                    "a partir do Secret gow-garage-financeiro-db-app (ver exemplos/deployment.yaml); local: docker compose up.");
             return NpgsqlDataSource.Create(cs);
         });
 

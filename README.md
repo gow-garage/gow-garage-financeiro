@@ -74,7 +74,7 @@ Senhas: com a organização (papel ou mensagem direta).
 | Imagem no Deployment | `image: app` (o kustomize troca pela do GHCR) |
 | Health check | `GET /healthz` → 200 (readiness e liveness) |
 | Configuração | `envFrom` do ConfigMap **`plataforma`** (JWT, URLs dos módulos, `Modulo`) |
-| Banco | Secret **`db-app`** → `ConnectionStrings__Default` |
+| Banco | Secret **`gow-garage-financeiro-db-app`** → `ConnectionStrings__Default` |
 | Ambiente | `ASPNETCORE_ENVIRONMENT=Production` |
 | Rotas da app | front em `/`, API em `/api/...` (o Traefik já tirou o `/financeiro`) |
 | Front | chamadas relativas: `api('api/...')` da lib `gow-garage-ui` |
@@ -82,13 +82,13 @@ Senhas: com a organização (papel ou mensagem direta).
 
 ### Banco de dados (já existe, já tem as tabelas)
 
-Postgres exclusivo do módulo, Service `db-rw:5432`, banco `app`, dono `app`.
+Postgres exclusivo do módulo, Service `gow-garage-financeiro-db-rw:5432`, banco `app`, dono `app`.
 As tabelas do §8 do contrato **já foram criadas** (ver [GOW-GARAGE.md](GOW-GARAGE.md)) —
 **não criem tabelas nem migrations** (podem adicionar colunas/tabelas se precisarem).
 
-| Chave do Secret `db-app` | Conteúdo |
+| Chave do Secret `gow-garage-financeiro-db-app` | Conteúdo |
 |---|---|
-| `host` / `port` | `db-rw` / `5432` |
+| `host` / `port` | `gow-garage-financeiro-db-rw` / `5432` |
 | `dbname` | `app` |
 | `user` / `password` | usuário dono do banco |
 | `uri` | `postgresql://...` completa |
@@ -120,7 +120,7 @@ Dockerfile                UMA imagem: front + API, porta 8080, não-root
 ## Regras do jogo
 
 1. **Não alterem `k8s/ingress.yaml` nem `src/Api/Plataforma/`** (a menos que saibam o que estão fazendo).
-2. **Nada de segredo no Git.** Banco vem do Secret `db-app`; JWT do ConfigMap `plataforma`.
+2. **Nada de segredo no Git.** Banco vem do Secret `gow-garage-financeiro-db-app`; JWT do ConfigMap `plataforma`.
    As `dev-keys/` são públicas de propósito e não valem no cluster.
 3. **GitOps:** mudança feita direto no cluster é desfeita pelo Argo CD.
 4. **Não editem `newTag`** em `k8s/kustomization.yaml` — é do GitHub Actions.
@@ -133,7 +133,7 @@ Dockerfile                UMA imagem: front + API, porta 8080, não-root
 | Actions vermelho | aba **Actions** do repo → log do passo que falhou ([DEPLOY.md](DEPLOY.md#erros-comuns)) |
 | Argo CD *OutOfSync*/*Degraded* | clicar no recurso com problema → **Events** / **Logs** |
 | `ImagePullBackOff` | pacote do GHCR privado ou tag errada ([DEPLOY.md](DEPLOY.md#erros-comuns)) |
-| `CrashLoopBackOff` | logs do pod no Argo CD — quase sempre env faltando (`plataforma` ou `db-app`) |
+| `CrashLoopBackOff` | logs do pod no Argo CD — quase sempre env faltando (`plataforma` ou `gow-garage-financeiro-db-app`) |
 | 404 em `/financeiro/` | Service não se chama `api`, porta errada ou pods sem a label `app.kubernetes.io/name: api` |
 | 401 na API | sem login/token vencido — entre de novo pelo portal |
 | 503 | pods não estão *Ready*: veja a readinessProbe e o `/healthz` |

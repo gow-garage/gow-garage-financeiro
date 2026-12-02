@@ -1,6 +1,6 @@
 # =============================================================================
-# GABARITO — Service "api": o Ingress (k8s/ingress.yaml) e os outros módulos
-# (http://api.financeiro.svc) chegam nos pods por aqui.
+# GABARITO — Service "gow-garage-financeiro-api": o Ingress (k8s/ingress.yaml) e os outros módulos
+# (http://gow-garage-financeiro-api.financeiro.svc) chegam nos pods por aqui.
 # =============================================================================
 apiVersion: v1
 kind: Service

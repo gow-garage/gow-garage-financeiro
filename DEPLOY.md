@@ -20,7 +20,7 @@ deste repositório. O que está na `main` é o que roda.
     │
     ▼
  namespace financeiro: Deployment "gow-garage-financeiro-api" troca os pods (rolling update, um por vez)
-    │  readinessProbe /healthz ok ─► entra no Service "api"
+    │  readinessProbe /healthz ok ─► entra no Service "gow-garage-financeiro-api"
     ▼
  https://academy.gowsolucoes.dev/financeiro/
 ```
@@ -48,7 +48,7 @@ Checklist do Deployment (o Argo CD/Kubernetes reclamam se faltar):
 | Item | Por quê |
 |---|---|
 | `metadata.name: gow-garage-financeiro-api` (Deployment) | nome do pod com produto e módulo (padrão da plataforma) |
-| `name: api` (Service) | o Ingress e os outros módulos procuram `api` |
+| `name: gow-garage-financeiro-api` (Service) | o Ingress e os outros módulos procuram este nome |
 | `selector` = labels do pod: `app.kubernetes.io/name: api` | é assim que o Service acha os pods |
 | `app.kubernetes.io/part-of: gow-garage` no pod | o Prometheus coleta `/metrics` por ela |
 | `image: app` | o kustomize troca por `ghcr.io/gow-garage/gow-garage-financeiro:<tag>` |

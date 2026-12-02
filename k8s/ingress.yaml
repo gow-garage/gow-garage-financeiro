@@ -4,7 +4,7 @@
 #                    http://garage.172.17.1.45.nip.io/financeiro/   (rede do escritório)
 #
 # Navegador -> (Cloudflare -> túnel) -> Traefik -> este Ingress
-#           -> Service "api" porta 80 -> pods porta 8080
+#           -> Service "gow-garage-financeiro-api" porta 80 -> pods porta 8080
 #
 # O Traefik REMOVE o prefixo "/financeiro" antes de entregar para a aplicação:
 #   https://academy.gowsolucoes.dev/financeiro/api/exemplo  ->  a app recebe  /api/exemplo
@@ -33,7 +33,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: api
+  name: gow-garage-financeiro-api
   annotations:
     # <namespace>-<nome>@kubernetescrd  (namespace = financeiro)
     traefik.ingress.kubernetes.io/router.middlewares: financeiro-barra-final@kubernetescrd,financeiro-remove-prefixo@kubernetescrd
@@ -47,7 +47,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: api
+                name: gow-garage-financeiro-api
                 port:
                   number: 80
     - host: garage.172.17.1.45.nip.io
@@ -57,6 +57,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: api
+                name: gow-garage-financeiro-api
                 port:
                   number: 80

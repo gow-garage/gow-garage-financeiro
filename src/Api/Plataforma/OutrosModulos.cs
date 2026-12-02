@@ -4,7 +4,7 @@
 //   if (!r.Ok) return Results.Ok(new { itens = [], aviso = r.Aviso });   // segue funcionando
 //
 // - URL base vem da configuração Servicos__<Modulo> (ConfigMap "plataforma"):
-//   Servicos__Pecas = http://api.pecas.svc  ...
+//   Servicos__Pecas = http://gow-garage-pecas-api.pecas.svc  ...
 // - Timeout de 3 s (AddHttpClient em PlataformaGowGarage.cs).
 // - Repassa o header Authorization do usuário logado (RepassarToken).
 // - NUNCA lança exceção: devolve Resposta com Ok=false e um Aviso legível.

@@ -6,7 +6,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   # Produto + módulo no nome -> pods "gow-garage-financeiro-api-<hash>" (nunca genérico).
-  # O SERVICE continua "api" (endereço interno http://api.financeiro.svc).
+  # Service e Ingress usam o mesmo nome (endereço interno http://gow-garage-financeiro-api.financeiro.svc).
   name: gow-garage-financeiro-api
   labels:
     app.kubernetes.io/name: api

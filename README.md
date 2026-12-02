@@ -21,7 +21,7 @@ usando **GitOps**: vocês só dão `git push` — ninguém roda `kubectl`.
 | Tela (rede do escritório) | http://garage.172.17.1.45.nip.io/financeiro/ |
 | API | `https://academy.gowsolucoes.dev/financeiro/api/...` |
 | Swagger | https://academy.gowsolucoes.dev/financeiro/swagger |
-| Endereço **interno** (outros módulos chamam) | `http://api.financeiro.svc` |
+| Endereço **interno** (outros módulos chamam) | `http://gow-garage-financeiro-api.financeiro.svc` |
 | Login no portal | https://academy.gowsolucoes.dev/ — usuário `grupo4` |
 | Argo CD (só escritório) | http://argocd.172.17.1.45.nip.io — usuário `financeiro` |
 | Grafana (só escritório) | http://grafana.172.17.1.45.nip.io — sem login (somente leitura) |
@@ -39,7 +39,7 @@ Senhas: com a organização (papel ou mensagem direta).
                           ▼
                  Argo CD (no cluster) lê k8s/ e aplica no namespace "financeiro"
                           ▼
- navegador ─► Traefik ─► Ingress /financeiro ─► Service "api" :80 ─► pods :8080
+ navegador ─► Traefik ─► Ingress /financeiro ─► Service "gow-garage-financeiro-api" :80 ─► pods :8080
                 │                                                  │
                 └─ remove o prefixo /financeiro                     ├─ valida o login (JWT do portal)
                                                                    └─ banco Postgres "db" (só de vocês)

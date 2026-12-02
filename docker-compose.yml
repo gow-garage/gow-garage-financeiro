@@ -37,7 +37,7 @@ services:
       Modulo: financeiro
       Jwt__PublicKeyFile: /repo/dev-keys/dev-public.pem
       ConnectionStrings__Default: Host=db;Port=5432;Database=app;Username=app;Password=app
-      # No cluster estas URLs vêm do ConfigMap "plataforma" (http://api.<modulo>.svc).
+      # No cluster estas URLs vêm do ConfigMap "plataforma" (http://gow-garage-<modulo>-api.<modulo>.svc).
       # Local só existe este módulo; os outros respondem "indisponível" (é o esperado).
       Servicos__financeiro: http://localhost:8080
     ports:

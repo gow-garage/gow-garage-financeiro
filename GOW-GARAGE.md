@@ -22,12 +22,12 @@ Cliente chega ──► ORÇAMENTO ──aprovado──► Ordem de Serviço ─
 
 | Grupo | Módulo | Namespace | URL pública | Endereço interno | Banco | Dificuldade |
 |---|---|---|---|---|---|---|
-| grupo 1 | **Peças** | `pecas` | https://academy.gowsolucoes.dev/pecas/ | `http://api.pecas.svc` | com carga | ●●○ |
-| grupo 2 | **Serviços** | `servicos` | https://academy.gowsolucoes.dev/servicos/ | `http://api.servicos.svc` | com carga | ●○○ |
-| grupo 3 | **Orçamentos e OS** | `orcamentos` | https://academy.gowsolucoes.dev/orcamentos/ | `http://api.orcamentos.svc` | quase vazio | ●●● |
-| grupo 4 | **Financeiro** | `financeiro` | https://academy.gowsolucoes.dev/financeiro/ | `http://api.financeiro.svc` | quase vazio | ●●○ |
+| grupo 1 | **Peças** | `pecas` | https://academy.gowsolucoes.dev/pecas/ | `http://gow-garage-pecas-api.pecas.svc` | com carga | ●●○ |
+| grupo 2 | **Serviços** | `servicos` | https://academy.gowsolucoes.dev/servicos/ | `http://gow-garage-servicos-api.servicos.svc` | com carga | ●○○ |
+| grupo 3 | **Orçamentos e OS** | `orcamentos` | https://academy.gowsolucoes.dev/orcamentos/ | `http://gow-garage-orcamentos-api.orcamentos.svc` | quase vazio | ●●● |
+| grupo 4 | **Financeiro** | `financeiro` | https://academy.gowsolucoes.dev/financeiro/ | `http://gow-garage-financeiro-api.financeiro.svc` | quase vazio | ●●○ |
 
-O **endereço interno** é o Service `api` do namespace do módulo (`api.<modulo>.svc`):
+O **endereço interno** é o Service `gow-garage-financeiro-api` do namespace do módulo (`gow-garage-<modulo>-api.<modulo>.svc`):
 a chamada não sai do cluster e **não tem o prefixo** — use direto `/api/...`.
 Detalhes em [INTEGRACAO.md](INTEGRACAO.md).
 
@@ -166,10 +166,10 @@ pode ficar só com leitura — `.RequireAuthorization(p => p.RequireRole("admin"
 
 | Quem chama | Quando | Chamada |
 |---|---|---|
-| Orçamentos → Peças | buscar peça (do veículo) | `GET http://api.pecas.svc/api/pecas?busca=...&veiculoId=...` |
-| Orçamentos → Serviços | buscar serviço | `GET http://api.servicos.svc/api/servicos?busca=...` |
-| Orçamentos → Peças | ao **aprovar** | `POST http://api.pecas.svc/api/pecas/{refId}/baixa` |
-| Orçamentos → Financeiro | ao **aprovar** | `POST http://api.financeiro.svc/api/recebimentos` |
+| Orçamentos → Peças | buscar peça (do veículo) | `GET http://gow-garage-pecas-api.pecas.svc/api/pecas?busca=...&veiculoId=...` |
+| Orçamentos → Serviços | buscar serviço | `GET http://gow-garage-servicos-api.servicos.svc/api/servicos?busca=...` |
+| Orçamentos → Peças | ao **aprovar** | `POST http://gow-garage-pecas-api.pecas.svc/api/pecas/{refId}/baixa` |
+| Orçamentos → Financeiro | ao **aprovar** | `POST http://gow-garage-financeiro-api.financeiro.svc/api/recebimentos` |
 
 ## Outros extras (para quem terminar antes)
 - **Peças:** histórico de movimentação do estoque; alerta de estoque baixo.

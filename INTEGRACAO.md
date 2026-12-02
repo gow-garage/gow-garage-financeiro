@@ -9,12 +9,12 @@ porque o outro está fora** — esse é o ponto do exercício.
 navegador (token do usuário)
    │  GET /orcamentos/api/orcamentos/7/buscar-peca?busca=filtro
    ▼
-pods de ORÇAMENTOS ── GET http://api.pecas.svc/api/pecas?busca=filtro ──► Service api (ns pecas) ──► pods de PEÇAS
+pods de ORÇAMENTOS ── GET http://gow-garage-pecas-api.pecas.svc/api/pecas?busca=filtro ──► Service gow-garage-pecas-api (ns pecas) ──► pods de PEÇAS
                        Authorization: Bearer <o MESMO token>                 (sem Traefik, sem /pecas,
                        timeout 3 s                                            não sai do cluster)
 ```
 
-- **Endereço:** `http://api.<modulo>.svc` — Service `api` no namespace do módulo, porta 80.
+- **Endereço:** `http://gow-garage-<modulo>-api.<modulo>.svc` — Service `gow-garage-financeiro-api` no namespace do módulo, porta 80.
   Caminho **sem** o prefixo público: `/api/pecas`, não `/pecas/api/pecas`.
 - **Login:** não existe token de serviço — repassa o `Authorization` de quem está
   logado (o outro módulo vê o mesmo usuário nos logs).
@@ -26,10 +26,10 @@ pods de ORÇAMENTOS ── GET http://api.pecas.svc/api/pecas?busca=filtro ─�
 
 | Variável | Valor | Na configuração .NET |
 |---|---|---|
-| `Servicos__Pecas` | `http://api.pecas.svc` | `Servicos:Pecas` |
-| `Servicos__Servicos` | `http://api.servicos.svc` | `Servicos:Servicos` |
-| `Servicos__Orcamentos` | `http://api.orcamentos.svc` | `Servicos:Orcamentos` |
-| `Servicos__Financeiro` | `http://api.financeiro.svc` | `Servicos:Financeiro` |
+| `Servicos__Pecas` | `http://gow-garage-pecas-api.pecas.svc` | `Servicos:Pecas` |
+| `Servicos__Servicos` | `http://gow-garage-servicos-api.servicos.svc` | `Servicos:Servicos` |
+| `Servicos__Orcamentos` | `http://gow-garage-orcamentos-api.orcamentos.svc` | `Servicos:Orcamentos` |
+| `Servicos__Financeiro` | `http://gow-garage-financeiro-api.financeiro.svc` | `Servicos:Financeiro` |
 
 Nunca escrevam a URL fixa no código.
 
@@ -80,8 +80,8 @@ if (r.aviso) avisoEl.innerHTML = `<div class="gg-alerta">${r.aviso}</div>`
 # um pod temporário no namespace orcamentos (a organização roda isso)
 kubectl -n orcamentos run teste --rm -it --image=curlimages/curl -- sh
 TOKEN=...   # copie do navegador: localStorage "gowgarage.token" (F12 > Application)
-curl -s -H "Authorization: Bearer $TOKEN" http://api.pecas.svc/api/pecas?busca=filtro
-curl -s http://api.pecas.svc/healthz      # anônimo
+curl -s -H "Authorization: Bearer $TOKEN" http://gow-garage-pecas-api.pecas.svc/api/pecas?busca=filtro
+curl -s http://gow-garage-pecas-api.pecas.svc/healthz      # anônimo
 ```
 
 Do seu notebook, pelo caminho público (mesmo token):

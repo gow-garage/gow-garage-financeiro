@@ -22,7 +22,7 @@ deste repositório. O que está na `main` é o que roda.
  namespace financeiro: Deployment "gow-garage-financeiro-api" troca os pods (rolling update, um por vez)
     │  readinessProbe /healthz ok ─► entra no Service "gow-garage-financeiro-api"
     ▼
- https://academy.gowsolucoes.dev/financeiro/
+ https://garage.gowsolucoes.dev/financeiro/
 ```
 
 - Push que **só mexe em `k8s/`** (ex.: réplicas) não gera imagem: o Argo CD aplica direto.
@@ -115,5 +115,5 @@ spec:
 | Argo CD **OutOfSync** que não sincroniza / erro de permissão | recurso fora do permitido (outro namespace, recurso de cluster, Quota/NetworkPolicy) | só Deployment/Service/ConfigMap/etc. no próprio namespace |
 | **404** em `/financeiro/` | Service não é `api`, porta ≠ 80 ou selector não bate | `kubectl kustomize k8s/` e comparar com `exemplos/` |
 | **503** em `/financeiro/` | nenhum pod Ready | ver readinessProbe e logs |
-| **401** na API | sem login / token vencido (8 h) / token de dev no cluster | entrar de novo pelo portal https://academy.gowsolucoes.dev/ |
+| **401** na API | sem login / token vencido (8 h) / token de dev no cluster | entrar de novo pelo portal https://garage.gowsolucoes.dev/ |
 | Mudou o código e nada mudou | build ainda rodando, ou Argo CD ainda não leu | aba Actions; no Argo CD **REFRESH** |

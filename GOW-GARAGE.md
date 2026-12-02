@@ -6,7 +6,7 @@ tem **seu próprio banco**, **funciona sozinho** e valida o login do portal; as
 integrações entre módulos são o desafio extra.
 
 > Vocês são o **grupo 4**, módulo **Financeiro** (`financeiro`) —
-> https://academy.gowsolucoes.dev/financeiro/
+> https://garage.gowsolucoes.dev/financeiro/
 
 ## O fluxo da oficina
 
@@ -22,10 +22,10 @@ Cliente chega ──► ORÇAMENTO ──aprovado──► Ordem de Serviço ─
 
 | Grupo | Módulo | Namespace | URL pública | Endereço interno | Banco | Dificuldade |
 |---|---|---|---|---|---|---|
-| grupo 1 | **Peças** | `pecas` | https://academy.gowsolucoes.dev/pecas/ | `http://gow-garage-pecas-api.pecas.svc` | com carga | ●●○ |
-| grupo 2 | **Serviços** | `servicos` | https://academy.gowsolucoes.dev/servicos/ | `http://gow-garage-servicos-api.servicos.svc` | com carga | ●○○ |
-| grupo 3 | **Orçamentos e OS** | `orcamentos` | https://academy.gowsolucoes.dev/orcamentos/ | `http://gow-garage-orcamentos-api.orcamentos.svc` | quase vazio | ●●● |
-| grupo 4 | **Financeiro** | `financeiro` | https://academy.gowsolucoes.dev/financeiro/ | `http://gow-garage-financeiro-api.financeiro.svc` | quase vazio | ●●○ |
+| grupo 1 | **Peças** | `pecas` | https://garage.gowsolucoes.dev/pecas/ | `http://gow-garage-pecas-api.pecas.svc` | com carga | ●●○ |
+| grupo 2 | **Serviços** | `servicos` | https://garage.gowsolucoes.dev/servicos/ | `http://gow-garage-servicos-api.servicos.svc` | com carga | ●○○ |
+| grupo 3 | **Orçamentos e OS** | `orcamentos` | https://garage.gowsolucoes.dev/orcamentos/ | `http://gow-garage-orcamentos-api.orcamentos.svc` | quase vazio | ●●● |
+| grupo 4 | **Financeiro** | `financeiro` | https://garage.gowsolucoes.dev/financeiro/ | `http://gow-garage-financeiro-api.financeiro.svc` | quase vazio | ●●○ |
 
 O **endereço interno** é o Service `gow-garage-financeiro-api` do namespace do módulo (`gow-garage-<modulo>-api.<modulo>.svc`):
 a chamada não sai do cluster e **não tem o prefixo** — use direto `/api/...`.

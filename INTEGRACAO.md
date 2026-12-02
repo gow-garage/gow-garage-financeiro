@@ -87,7 +87,7 @@ curl -s http://gow-garage-pecas-api.pecas.svc/healthz      # anônimo
 Do seu notebook, pelo caminho público (mesmo token):
 
 ```bash
-curl -s -H "Authorization: Bearer $TOKEN" https://academy.gowsolucoes.dev/pecas/api/pecas?busca=filtro
+curl -s -H "Authorization: Bearer $TOKEN" https://garage.gowsolucoes.dev/pecas/api/pecas?busca=filtro
 ```
 
 ## Simular o outro fora do ar

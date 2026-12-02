@@ -102,7 +102,7 @@ spec:
 | Sintoma (Argo CD / pod) | Causa provável | Como resolver |
 |---|---|---|
 | Actions falha em **Build e push** com `denied`/`403` | permissão de packages do repo/org | avisem a organização (Settings → Actions → Workflow permissions) |
-| Actions falha em **npm install** | lib `gow-garage-ui` não encontrada | conferir `frontend/package.json` (`github:gow-garage/gow-garage-ui#v1.0.0`) |
+| Actions falha em **npm install** | lib `gow-garage-ui` não encontrada | conferir `frontend/package.json` (`github:gow-garage/gow-garage-ui#v1.0.1`) |
 | Actions falha em **git push** (`rejected`) | alguém deu push durante o build | o workflow tenta 3x; se falhar, rodar de novo em *Re-run jobs* |
 | **ImagePullBackOff** / `ErrImagePull` | pacote no GHCR **privado** (1º build) ou tag que não existe | organização torna o pacote público; conferir `newTag` = um sha que o Actions publicou |
 | **CrashLoopBackOff** + log `Jwt__PublicKeyPem não configurada` | faltou `envFrom` do ConfigMap `plataforma` | ver `exemplos/deployment.yaml` |

@@ -35,8 +35,10 @@ kind: Ingress
 metadata:
   name: gow-garage-financeiro-api
   annotations:
+    # portal-em-desenvolvimento: sem pod pronto (502/503/504) mostra a página "em desenvolvimento"
+    # do portal em vez de um erro em texto puro.
     # <namespace>-<nome>@kubernetescrd  (namespace = financeiro)
-    traefik.ingress.kubernetes.io/router.middlewares: financeiro-barra-final@kubernetescrd,financeiro-remove-prefixo@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: portal-em-desenvolvimento@kubernetescrd,financeiro-barra-final@kubernetescrd,financeiro-remove-prefixo@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:

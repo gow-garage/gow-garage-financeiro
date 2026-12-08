@@ -5,7 +5,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: api                    # nome fixo do contrato
+  name: gow-garage-financeiro-api   # nome do contrato: o Ingress e os outros módulos usam este nome
   labels:
     app.kubernetes.io/name: api
     app.kubernetes.io/part-of: gow-garage

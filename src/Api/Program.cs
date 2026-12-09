@@ -9,6 +9,7 @@
 // (ver GOW-GARAGE.md). Todo endpoint em /api/... já exige token.
 // =============================================================================
 using Api.Exemplo;
+using Api.Financeiro;
 using Api.Plataforma;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,7 +21,10 @@ builder.AddPlataformaGowGarage();
 var app = builder.Build();
 app.UsePlataformaGowGarage();
 
-// Endpoints do módulo (troquem o exemplo pelos de vocês)
+// Endpoints do módulo: contas a receber (Financeiro/)
+app.MapFinanceiro();
+
+// Exemplo da plataforma: /api/exemplo/chamar/{modulo} testa a integração com outro módulo
 app.MapExemplo();
 
 app.Run();

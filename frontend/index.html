@@ -6,24 +6,149 @@
     <title>Gow Garage — financeiro</title>
   </head>
   <body>
-    <!-- O shell (cabeçalho, menu, usuário, sair) vem da lib gow-garage-ui.
-         Coloquem as telas do módulo DENTRO dele. -->
-    <gow-garage-shell modulo="financeiro">
-      <h1 class="gg-titulo">Módulo financeiro</h1>
-      <p class="gg-subtitulo">Página de exemplo — troquem pelas telas do GOW-GARAGE.md.</p>
+    <!-- O shell (cabeçalho, menu, usuário, sair) vem da lib gow-garage-ui. -->
+    <gow-garage-shell modulo="financeiro" titulo="Contas a receber">
+      <div class="gg-barra">
+        <div>
+          <h1 class="gg-titulo">Financeiro</h1>
+          <p class="gg-subtitulo">Contas a receber da oficina</p>
+        </div>
+        <span class="gg-espaco"></span>
+        <label class="gg-campo fin-mes">
+          <span class="gg-rotulo">Mês</span>
+          <input id="mes" type="month" class="gg-input" />
+        </label>
+      </div>
 
-      <div class="gg-grid">
+      <!-- Resumo do mês -->
+      <div class="gg-grid" id="resumo">
         <div class="gg-card">
-          <h3 class="gg-card-titulo">Usuário logado</h3>
-          <p id="usuario" class="gg-texto-suave">...</p>
+          <h3 class="gg-card-titulo">Recebido</h3>
+          <div class="gg-numero gg-dinheiro" id="res-recebido">—</div>
+          <p class="gg-texto-suave" id="res-recebido-qtd"></p>
         </div>
         <div class="gg-card">
-          <h3 class="gg-card-titulo">Tabelas do banco (GET api/exemplo)</h3>
-          <div id="tabelas" class="gg-carregando">carregando...</div>
+          <h3 class="gg-card-titulo">Pendente</h3>
+          <div class="gg-numero gg-dinheiro" id="res-pendente">—</div>
+          <p class="gg-texto-suave" id="res-pendente-qtd"></p>
+        </div>
+        <div class="gg-card gg-card-destaque">
+          <h3 class="gg-card-titulo">Vencido</h3>
+          <div class="gg-numero gg-dinheiro" id="res-vencido">—</div>
+          <p class="gg-texto-suave" id="res-vencido-qtd"></p>
         </div>
       </div>
 
-      <div id="erro"></div>
+      <div id="aviso"></div>
+
+      <!-- Lista -->
+      <div class="gg-barra fin-filtros">
+        <label class="gg-campo">
+          <span class="gg-rotulo">Situação</span>
+          <select id="filtro-status" class="gg-input">
+            <option value="">Todas</option>
+            <option value="pendente">Pendentes</option>
+            <option value="vencido">Vencidos</option>
+            <option value="pago">Pagos</option>
+          </select>
+        </label>
+        <label class="gg-campo">
+          <span class="gg-rotulo">Vencimento</span>
+          <select id="filtro-periodo" class="gg-input">
+            <option value="mes">No mês escolhido</option>
+            <option value="todos">Qualquer data</option>
+          </select>
+        </label>
+        <span class="gg-espaco"></span>
+        <button type="button" class="gg-btn gg-btn-primario" id="btn-novo">+ Novo lançamento</button>
+      </div>
+
+      <div class="gg-tabela-rolagem">
+        <table class="gg-tabela">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Descrição</th>
+              <th>Vencimento</th>
+              <th class="gg-num">Valor</th>
+              <th>Situação</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="linhas">
+            <tr><td colspan="7" class="gg-carregando">carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gg-barra fin-paginacao">
+        <span class="gg-texto-suave" id="pag-info"></span>
+        <span class="gg-espaco"></span>
+        <button type="button" class="gg-btn gg-btn-secundario gg-btn-pequeno" id="pag-ant">‹ Anterior</button>
+        <button type="button" class="gg-btn gg-btn-secundario gg-btn-pequeno" id="pag-prox">Próxima ›</button>
+      </div>
+
+      <!-- Novo lançamento -->
+      <dialog id="dlg-novo" class="fin-dialogo">
+        <form class="gg-form" id="form-novo" method="dialog" novalidate>
+          <h2 class="gg-card-titulo">Novo lançamento</h2>
+          <label class="gg-campo gg-largo">
+            <span class="gg-rotulo">Cliente *</span>
+            <input name="cliente" class="gg-input" required maxlength="200" />
+          </label>
+          <label class="gg-campo gg-largo">
+            <span class="gg-rotulo">Descrição</span>
+            <input name="descricao" class="gg-input" maxlength="500" />
+          </label>
+          <label class="gg-campo">
+            <span class="gg-rotulo">Valor (R$) *</span>
+            <input name="valor" class="gg-input" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label class="gg-campo">
+            <span class="gg-rotulo">Vencimento</span>
+            <input name="vencimento" class="gg-input" type="date" />
+            <small>vazio = hoje</small>
+          </label>
+          <label class="gg-campo">
+            <span class="gg-rotulo">Nº do orçamento</span>
+            <input name="orcamentoId" class="gg-input" type="number" min="1" step="1" />
+            <small>opcional</small>
+          </label>
+          <div class="gg-largo" id="novo-erro"></div>
+          <div class="gg-acoes gg-largo">
+            <button type="button" class="gg-btn gg-btn-secundario" id="btn-do-orcamento"
+              title="Busca cliente e total no módulo Orçamentos">Buscar do orçamento</button>
+            <span class="gg-espaco"></span>
+            <button type="button" class="gg-btn gg-btn-secundario" data-fechar>Cancelar</button>
+            <button type="submit" class="gg-btn gg-btn-primario">Lançar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Receber -->
+      <dialog id="dlg-pagar" class="fin-dialogo">
+        <form class="gg-form" id="form-pagar" method="dialog">
+          <h2 class="gg-card-titulo">Receber</h2>
+          <p class="gg-largo" id="pagar-desc"></p>
+          <label class="gg-campo gg-largo">
+            <span class="gg-rotulo">Forma de pagamento</span>
+            <select name="formaPagamento" class="gg-input">
+              <option value="pix">Pix</option>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="cartao_debito">Cartão de débito</option>
+              <option value="cartao_credito">Cartão de crédito</option>
+              <option value="boleto">Boleto</option>
+              <option value="transferencia">Transferência</option>
+            </select>
+          </label>
+          <div class="gg-largo" id="pagar-erro"></div>
+          <div class="gg-acoes gg-largo">
+            <span class="gg-espaco"></span>
+            <button type="button" class="gg-btn gg-btn-secundario" data-fechar>Cancelar</button>
+            <button type="submit" class="gg-btn gg-btn-primario">Confirmar recebimento</button>
+          </div>
+        </form>
+      </dialog>
     </gow-garage-shell>
     <script type="module" src="./src/main.js"></script>
   </body>

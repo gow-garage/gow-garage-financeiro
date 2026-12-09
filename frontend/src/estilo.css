@@ -1,1 +1,20 @@
 /* CSS do módulo (o visual base vem da gow-garage-ui: classes gg-*) */
+[hidden] { display: none !important; }
+
+.fin-mes { min-width: 180px; }
+.fin-filtros { margin-top: 24px; align-items: flex-end; }
+.fin-filtros .gg-campo { min-width: 170px; }
+.fin-paginacao { margin-top: 12px; }
+#aviso:not(:empty) { margin-top: 16px; }
+
+/* Diálogos de "novo lançamento" e "receber" */
+.fin-dialogo {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  width: min(560px, calc(100vw - 32px));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+.fin-dialogo::backdrop { background: rgba(0, 0, 0, .45); }
+.fin-dialogo .gg-card-titulo { grid-column: 1 / -1; margin: 0; }
+.fin-dialogo .gg-acoes > .gg-espaco { flex: 1; }

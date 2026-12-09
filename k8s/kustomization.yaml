@@ -7,9 +7,9 @@ namespace: financeiro
 
 resources:
   - ingress.yaml        # PLATAFORMA — não alterar
-  # TODO (grupo): escrevam os manifestos e descomentem (gabarito em exemplos/):
-  # - deployment.yaml
-  # - service.yaml
+  # Manifestos do módulo (a partir do gabarito em exemplos/)
+  - deployment.yaml
+  - service.yaml
 
 # Imagem da aplicação. No Deployment usem exatamente:  image: app
 # O GitHub Actions troca o newTag a cada build (GitOps) — NÃO editar à mão.
